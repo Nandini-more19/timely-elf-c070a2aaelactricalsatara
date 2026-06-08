@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f4f4;
+        }
+
+        header{
+            background:#007bff;
+            color:white;
+            padding:15px 50px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:bold;
+        }
+
+        .container{
+            max-width:800px;
+            margin:50px auto;
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#007bff;
+            margin-bottom:25px;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        textarea{
+            resize:vertical;
+        }
+
+        button{
+            width:100%;
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:12px;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .reviews{
+            margin-top:40px;
+        }
+
+        .review-card{
+            background:#f8f9fa;
+            padding:15px;
+            border-left:5px solid #007bff;
+            margin-bottom:15px;
+            border-radius:5px;
+        }
+
+        .review-card h3{
+            margin-bottom:5px;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>My Website</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="review.html">Review</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Submit Your Review</h1>
+
+    <form id="reviewForm">
+
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Rating</label>
+            <select id="rating" required>
+                <option value="">Select Rating</option>
+                <option>⭐⭐⭐⭐⭐ (5 Star)</option>
+                <option>⭐⭐⭐⭐ (4 Star)</option>
+                <option>⭐⭐⭐ (3 Star)</option>
+                <option>⭐⭐ (2 Star)</option>
+                <option>⭐ (1 Star)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Your Review</label>
+            <textarea id="review" rows="5" required></textarea>
+        </div>
+
+        <button type="submit">Submit Review</button>
+
+    </form>
+
+    <div class="reviews" id="reviewsSection">
+        <h2>Recent Reviews</h2>
+
+        <div class="review-card">
+            <h3>Nandini More</h3>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p>Excellent service and great experience.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 My Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("reviewForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let rating = document.getElementById("rating").value;
+    let review = document.getElementById("review").value;
+
+    let reviewCard = document.createElement("div");
+    reviewCard.classList.add("review-card");
+
+    reviewCard.innerHTML = `
+        <h3>${name}</h3>
+        <p>${rating}</p>
+        <p>${review}</p>
+    `;
+
+    document.getElementById("reviewsSection").appendChild(reviewCard);
+
+    alert("Review Submitted Successfully!");
+
+    document.getElementById("reviewForm").reset();
+});
+</script>
+
+</body>
+</html>
